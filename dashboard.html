@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Product Dashboard</h2>
+
+<input type="text" id="pname" placeholder="Product Name">
+<input type="number" id="price" placeholder="Price">
+
+<button onclick="addProduct()">Add Product</button>
+
+<h3>Product List</h3>
+<ul id="list"></ul>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function addProduct(){
+    let name = document.getElementById("pname").value;
+    let price = document.getElementById("price").value;
+
+    if(name === "" || price === ""){
+        alert("Enter all fields");
+        return;
+    }
+
+    products.push({name, price});
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function displayProducts(){
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    products = JSON.parse(localStorage.getItem("products")) || [];
+
+    products.forEach((p, index) => {
+        list.innerHTML += `
+        <li>
+            ${p.name} - ₹${p.price}
+            <button onclick="editProduct(${index})">Edit</button>
+            <button onclick="deleteProduct(${index})">Delete</button>
+        </li>`;
+    });
+}
+
+function editProduct(index){
+    let newName = prompt("Enter new name");
+    let newPrice = prompt("Enter new price");
+
+    products[index].name = newName;
+    products[index].price = newPrice;
+
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function deleteProduct(index){
+    products.splice(index, 1);
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function logout(){
+    window.location.href = "index.html";
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
